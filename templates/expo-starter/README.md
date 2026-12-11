@@ -25,19 +25,15 @@ or an EAS macOS builder.
    cd my-app
    ```
 
-2. **Overlay this starter** (safe to copy over; it replaces the template
-   `app/`, config, and adds `src/`):
-
-   ```bash
-   cp -R /path/to/standards/templates/expo-starter/. .
-   git checkout -- package.json 2>/dev/null || true
-   ```
-
-   Then merge the starter `package.json` dependencies and scripts into
-   the generated one. The generated template versions win on conflict:
-   they were pinned by `create-expo-app` for the installed SDK. Delete
-   the generated static `app.json`: `app.config.ts` is the single config
-   source, and Expo Doctor fails projects that carry both.
+2. **Apply this starter** (its `app/`, config, and `src/` replace the
+   generated template defaults; the starter is a reference
+   implementation, and using the standards themselves never requires
+   it). Then merge the starter `package.json` dependencies and scripts
+   into the generated one. The generated template versions win on
+   conflict: they were pinned by `create-expo-app` for the installed
+   SDK. Delete the generated static `app.json`: `app.config.ts` is the
+   single config source, and Expo Doctor fails projects that carry
+   both.
 
 3. **Pin compatible native packages** (this resolves peer requirements
    such as screens, safe-area, linking, and the update runtime):

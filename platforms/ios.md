@@ -11,7 +11,12 @@ Store and OS rules for iOS. Stack build details live in `stacks/`.
 - Build for the current iOS SDK and set the deployment target from device
   adoption data you can cite (App Store Connect analytics), not from a
   hardcoded version in this document. Apple drops old OS support on its
-  own schedule; review the minimum iOS version yearly.
+  own schedule; review the minimum iOS version yearly. Uploads must use
+  the Xcode and SDK combination App Store Connect currently requires
+  (Xcode 26 with the iOS 26 SDK at the time of writing, required since
+  April 28, 2026) and must target iOS 13 or later (required since
+  September 9, 2026). Check Apple's Upcoming Requirements page at
+  release time; the floor moves on Apple's schedule, not the app's.
 - The delivered artifact is an IPA. Apple applies app thinning (device
   specific assets, code thinning, on-demand resources) at delivery, so
   record three sizes per release, mirroring Android:
@@ -57,6 +62,9 @@ Store and OS rules for iOS. Stack build details live in `stacks/`.
 - Export compliance: answer the encryption questions honestly. Apps using
   only exempt encryption (HTTPS, standard ciphers) still complete the annual
   documentation step in App Store Connect.
+- Age ratings: keep responses to Apple's current age-rating questions
+  complete in App Store Connect. Unanswered questions interrupt update
+  submissions.
 
 ## Review traps that commonly delay approval
 

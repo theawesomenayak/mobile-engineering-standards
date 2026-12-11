@@ -29,7 +29,8 @@ Usage:
   mes assets <manifest>       Validate an asset manifest (asset factory)
   mes assets-generate <spec>  Generate deterministic assets from a spec
   mes sbom [options]          Generate a CycloneDX SBOM from package-lock.json
-  mes skill install [opts]    Install the MES agent skill (default: ~/.agents/skills)
+  mes skill install [opts]    Install the MES agent skill to the global agents location (~/.agents/skills)
+                              Flags: --target <dir> (testing/custom only) --force --dry-run
   mes --help                  Show this help
   mes --version               Show version
 
@@ -52,7 +53,7 @@ Exit codes: 0 pass | 1 check/gate failed | 2 usage | 3 IO or parse error.`;
 function installSkill(args) {
   const [sub, ...rest] = args;
   if (sub !== 'install') {
-    console.error(`Unknown skill subcommand: ${sub ?? '(none)'}\n\nInstall the MES agent skill:\n  mes skill install [--target <dir>] [--agents|--claude|--opencode|--project] [--force] [--dry-run]`);
+    console.error(`Unknown skill subcommand: ${sub ?? '(none)'}\n\nInstall the MES agent skill:\n  mes skill install [--target <dir>] [--force] [--dry-run]  (installs to ~/.agents/skills, the global agents skills location)`);
     process.exit(2);
   }
   let target = null;
@@ -61,13 +62,10 @@ function installSkill(args) {
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === '--target') target = rest[++i];
-    else if (a === '--agents') target = join(homedir(), '.agents', 'skills');
-    else if (a === '--claude') target = join(homedir(), '.claude', 'skills');
-    else if (a === '--opencode') target = join(homedir(), '.config', 'opencode', 'skills');
-    else if (a === '--project') target = join(process.cwd(), '.agents', 'skills');
     else if (a === '--force') force = true;
     else if (a === '--dry-run') dryRun = true;
-    else { console.error(`Unknown skill install option: ${a}`); process.exit(2); }
+    else { console.error(`Unknown skill install option: ${a}
+The skill installs to the global agents location (~/.agents/skills); --target is only for testing or custom setups.`); process.exit(2); }
   }
   if (!target) target = join(homedir(), '.agents', 'skills');
   const dest = join(resolve(target), 'mobile-engineering-standards');

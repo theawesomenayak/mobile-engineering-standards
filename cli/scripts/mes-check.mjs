@@ -179,23 +179,32 @@ if (!skip('permissions')) {
     'android.permission.ACCESS_FINE_LOCATION', 'android.permission.ACCESS_COARSE_LOCATION',
     'android.permission.READ_EXTERNAL_STORAGE', 'android.permission.WRITE_EXTERNAL_STORAGE',
     'android.permission.READ_MEDIA_IMAGES', 'android.permission.READ_MEDIA_VIDEO',
+    'android.permission.ACCESS_MEDIA_LOCATION', 'android.permission.NEARBY_WIFI_DEVICES',
     'android.permission.READ_CONTACTS', 'android.permission.READ_SMS', 'android.permission.RECEIVE_SMS',
     'android.permission.CALL_PHONE', 'android.permission.BODY_SENSORS', 'android.permission.ACTIVITY_RECOGNITION',
   ]);
+  // Granular health permissions (android.permission.health.*) replace
+  // BODY_SENSORS at the current target level; the whole family is sensitive.
+  const isSensitiveAndroid = (n) => SENSITIVE_ANDROID.has(n)
+    || n.startsWith('android.permission.health.')
+    || n.startsWith('android.permissions.health.');
   const parts = [];
   let anyWarn = false;
   for (const file of walkFiles(dir)) {
     const rel = relative(dir, file).split(/[\/]/).join('/');
     if (file.endsWith('AndroidManifest.xml')) {
       const text = readFileSync(file, 'utf8');
-      const perms = [...text.matchAll(/android:name="([^"]+)"/g)].map((m) => m[1]).filter((n) => n.startsWith('android.permission.'));
-      const sensitive = perms.filter((n) => SENSITIVE_ANDROID.has(n));
-      if (sensitive.length) anyWarn = true;
-      parts.push(`${rel}: ${perms.length} permissions${sensitive.length ? `, sensitive: ${sensitive.map((n) => n.replace('android.permission.', '')).join(', ')}` : ''}`);
+      const perms = [...text.matchAll(/android:name="([^"]+)"/g)].map((m) => m[1]).filter((n) => n.startsWith('android.permission'));
+      const sensitive = perms.filter(isSensitiveAndroid);
+      const cleartext = /android:usesCleartextTraffic="true"/.test(text);
+      if (sensitive.length || cleartext) anyWarn = true;
+      parts.push(`${rel}: ${perms.length} permissions${sensitive.length ? `, sensitive: ${sensitive.map((n) => n.replace(/^android\.permissions?\./, '')).join(', ')}` : ''}${cleartext ? ', cleartext traffic allowed' : ''}`);
     } else if (file.endsWith('Info.plist')) {
       const text = readFileSync(file, 'utf8');
       const purposes = [...text.matchAll(/<key>([A-Za-z0-9]+UsageDescription)<\/key>/g)].map((m) => m[1]);
-      parts.push(`${rel}: ${purposes.length} usage description(s)${purposes.length ? ` (${purposes.join(', ')})` : ''}`);
+      const arbitraryLoads = /NSAllowsArbitraryLoads<\/key>\s*<true\/>/.test(text);
+      if (arbitraryLoads) anyWarn = true;
+      parts.push(`${rel}: ${purposes.length} usage description(s)${purposes.length ? ` (${purposes.join(', ')})` : ''}${arbitraryLoads ? ', arbitrary loads allowed (NSAllowsArbitraryLoads)' : ''}`);
     }
   }
   if (parts.length) {

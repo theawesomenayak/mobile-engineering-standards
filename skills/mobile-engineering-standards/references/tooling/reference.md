@@ -2,8 +2,9 @@
 
 One entry per reusable script. Each entry names the concept it serves
 (linked to its home) and lists options exactly as `--help` reports them.
-Scripts live in `templates/scripts/` and `templates/asset-factory/scripts/`;
-copy them into a project unchanged.
+Scripts live in `templates/scripts/` and `templates/asset-factory/scripts/`
+as sources; projects run them through the bundled `mes` CLI commands
+below, never by copying files in.
 
 ## mes-check.mjs
 
@@ -26,6 +27,28 @@ installed in the project), links (only with `--links` and a sibling
 `--project-check`). Missing optional inputs skip, they do not fail.
 Exit codes: 0 all run checks passed, 1 any check failed, 2 usage,
 3 config IO or parse error.
+
+## mes CLI (bundled package)
+
+The scripts above also ship as one zero-dependency CLI package
+(`@theawesomenayak/mes`), distributed through GitHub Releases.
+Current release: v0.1.0. Run it without installing:
+
+`npx --package=https://github.com/theawesomenayak/mobile-engineering-standards/releases/download/v0.1.0/theawesomenayak-mes-0.1.0.tgz mes doctor --dir <app> --json`
+
+| Command | What it delegates to |
+|---|---|
+| `mes doctor` / `mes check` | `mes-check.mjs` above, same options and exit codes |
+| `mes size <artifact> [options]` | `size-report.mjs` below |
+| `mes deps [options]` | `check-dependencies.mjs` below |
+| `mes assets <manifest>` | `validate-assets.mjs` below |
+| `mes assets-generate <spec> --out <dir>` | `generate-assets.mjs` below |
+| `mes sbom [options]` | `sbom.mjs` below |
+| `mes skill install [--force] [--dry-run]` | Installs the bundled `mobile-engineering-standards` agent skill to the global agents location, `~/.agents/skills/mobile-engineering-standards/` |
+
+The bundled scripts are byte-identical copies of the templates above
+(CI diffs them). Full CLI usage: `cli/README.md` in the standards
+repository.
 
 ## size-report.mjs
 
@@ -54,7 +77,7 @@ Artifact types (inferred from extension unless `--artifact-type` is given):
 | `--max-artifact-bytes <n>`, `--max-store-bytes <n>` | Hard budgets enforced in check mode |
 
 Exit codes: 0 ok, 1 gate failure, 2 usage or validation error, 3 IO or
-corrupt baseline. Legacy v1 single-entry baselines migrate automatically.
+corrupt baseline. V1 single-entry baselines migrate automatically.
 
 ## check-dependencies.mjs
 

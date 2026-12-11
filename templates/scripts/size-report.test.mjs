@@ -172,13 +172,13 @@ test('multiple applications share one baseline file without collisions', () => {
   assert.equal(s.run([b, '--check', '--app-id', 'app-two']).code, 0);
 });
 
-test('legacy v1 baseline migrates and still gates', () => {
+test('v1 baseline migrates and still gates', () => {
   const s = sandbox();
   const a = s.artifact('app.aab', 100000);
   writeFileSync(join(s.dir, 'size-baseline.json'), JSON.stringify({ file: 'app.aab', bytes: 100000, mb: 0.1, recordedAt: '2024-01-01T00:00:00Z' }));
   let r = s.run([a, '--check'], true);
   assert.equal(r.code, 0);
-  assert.ok(r.json.warnings.some((w) => w.includes('Legacy v1')));
+  assert.ok(r.json.warnings.some((w) => w.includes('v1 baseline migrated')));
   s.artifact('app.aab', 130000);
   r = s.run([a, '--check']);
   assert.equal(r.code, 1);

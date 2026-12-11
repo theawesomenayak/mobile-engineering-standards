@@ -41,6 +41,12 @@ folder alone understates what ships.
 - Plugins: prefer official Capacitor plugins; for community plugins check
   maintenance status, native binary footprint, and permission demands
   before adding. Two plugins doing the same job is a defect.
+- Stay on the current Capacitor major line (Capacitor 9 at the time of
+  writing). Cordova compatibility is optional in current majors and is
+  added only when a Cordova plugin requires it, so treat any legacy
+  Cordova plugin as a native dependency with its own size and
+  maintenance cost, and remove it when a Capacitor-native equivalent
+  exists.
 
 ## WebView performance
 

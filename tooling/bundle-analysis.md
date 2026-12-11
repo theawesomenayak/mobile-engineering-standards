@@ -63,7 +63,7 @@ Key facts:
   `--max-store-bytes`.
 - Exit codes: 0 ok, 1 gate failure (growth, budget, missing baseline in
   strict or check mode), 2 usage or validation error, 3 IO or corrupt
-  baseline. Legacy v1 single-entry baseline files migrate automatically.
+  baseline. V1 single-entry baseline files migrate automatically.
 - Tests: `node --test templates/scripts/size-report.test.mjs` covers
   creation, comparison, threshold changes, per-type independence,
   missing and corrupt baselines, platform mismatch, and multi-app keys.

@@ -192,7 +192,7 @@ const index = entries.map((e) => ({
       for (const { d } of hits) results.appendChild(card(d, terms));
       if (!hits.length) {
         const p = document.createElement('p');
-        p.style.color = 'var(--slate)';
+        p.style.color = 'var(--color-slate)';
         p.textContent = 'No pages match your search. Try fewer words, or one distinctive term such as the budget value or a platform name.';
         results.appendChild(p);
       }

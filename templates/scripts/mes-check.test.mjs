@@ -100,6 +100,46 @@ test('secrets scan passes on clean code and ignores placeholders', () => {
   assert.equal(JSON.parse(r.stdout).checks.find((c) => c.name === 'secrets').status, 'passed');
 });
 
+test('permissions check warns on Android cleartext traffic', () => {
+  const dir = project();
+  writeFileSync(
+    join(dir, 'AndroidManifest.xml'),
+    '<manifest><application android:usesCleartextTraffic="true"><uses-permission android:name="android.permission.INTERNET"/></application></manifest>',
+  );
+  const r = run(dir, ['--json']);
+  assert.equal(r.status, 0, r.stderr);
+  const perm = JSON.parse(r.stdout).checks.find((c) => c.name === 'permissions');
+  assert.equal(perm.status, 'warned');
+  assert.match(perm.detail, /cleartext/);
+});
+
+test('permissions check warns on iOS arbitrary loads', () => {
+  const dir = project();
+  writeFileSync(
+    join(dir, 'Info.plist'),
+    '<plist><dict><key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict><key>NSCameraUsageDescription</key><string>scan</string></dict></plist>',
+  );
+  const r = run(dir, ['--json']);
+  assert.equal(r.status, 0, r.stderr);
+  const perm = JSON.parse(r.stdout).checks.find((c) => c.name === 'permissions');
+  assert.equal(perm.status, 'warned');
+  assert.match(perm.detail, /NSAllowsArbitraryLoads/);
+});
+
+test('permissions check warns on granular health and media-location permissions', () => {
+  const dir = project();
+  writeFileSync(
+    join(dir, 'AndroidManifest.xml'),
+    '<manifest><uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.health.READ_HEART_RATE"/><uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION"/></manifest>',
+  );
+  const r = run(dir, ['--json']);
+  assert.equal(r.status, 0, r.stderr);
+  const perm = JSON.parse(r.stdout).checks.find((c) => c.name === 'permissions');
+  assert.equal(perm.status, 'warned');
+  assert.match(perm.detail, /health\.READ_HEART_RATE/);
+  assert.match(perm.detail, /ACCESS_MEDIA_LOCATION/);
+});
+
 test('permissions check warns on sensitive Android permissions without failing', () => {
   const dir = project();
   writeFileSync(

@@ -39,6 +39,10 @@ jobs:
           diff templates/scripts/sbom.mjs cli/scripts/sbom.mjs
           diff templates/asset-factory/scripts/validate-assets.mjs cli/scripts/validate-assets.mjs
           diff templates/asset-factory/scripts/generate-assets.mjs cli/scripts/generate-assets.mjs
+          diff templates/scripts/mes-check.mjs templates/expo-starter/scripts/mes-check.mjs
+          diff templates/scripts/size-report.mjs templates/expo-starter/scripts/size-report.mjs
+          diff templates/scripts/check-dependencies.mjs templates/expo-starter/scripts/check-dependencies.mjs
+          diff templates/asset-factory/scripts/validate-assets.mjs templates/expo-starter/scripts/validate-assets.mjs
           diff skills/mobile-engineering-standards/SKILL.md cli/skill/SKILL.md
           diff -r skills/mobile-engineering-standards/references cli/skill/references
           diff -r skills/mobile-engineering-standards/scripts cli/skill/scripts

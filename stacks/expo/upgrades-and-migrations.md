@@ -5,6 +5,12 @@ it boring. No step hardcodes an SDK version; always work from the current
 [Expo SDK release notes](https://expo.dev/changelog) and the compatibility
 matrix `npx expo-doctor` enforces.
 
+Expo ships roughly three SDK releases a year, and each SDK targets one
+React Native version, so an SDK upgrade is also a React Native upgrade
+(SDK 58 targets React Native 0.88 and iOS 27 at the time of writing).
+Plan the upgrade cadence accordingly: skipping SDK generations means
+crossing several React Native majors in one step.
+
 ## Safe upgrade process
 
 1. **Read the SDK release notes.** Note breaking changes, deprecated

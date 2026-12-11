@@ -17,7 +17,7 @@ Platform items apply to the stores you ship to.
 
 - [ ] Production artifact built (AAB, IPA, or both) and contents analyzed
       (APK Analyzer, bundletool, Xcode size report, or stack size tooling)
-- [ ] Sizes recorded with `templates/scripts/size-report.mjs`: artifact
+- [ ] Sizes recorded with the doctor size gate (`mes size`): artifact
       size, universal artifact where applicable, and store delivery size
       vs baseline; growth over 10% investigated. Budgets per
       `core/performance-principles.md`
@@ -45,10 +45,16 @@ Platform items apply to the stores you ship to.
 - [ ] Target API level satisfies current Play requirements; Data Safety
       declaration up to date
 - [ ] arm64-v8a present; 16 KB page size compatible native libraries
+- [ ] Current-target behaviors verified: edge-to-edge without opt-out,
+      predictive back, adaptive layouts on large screens, granular
+      health permissions where applicable
 - [ ] Signing verified; version and versionCode bumped; release notes written
 
 ## iOS items (when shipping iOS)
 
+- [ ] Built with the Xcode and SDK combination App Store Connect
+      currently requires; age-rating questions answered in App Store
+      Connect
 - [ ] Signing identity and provisioning correct for the distribution type;
       no certificates or profiles in git
 - [ ] Privacy manifest present and aligned with App Store privacy labels;

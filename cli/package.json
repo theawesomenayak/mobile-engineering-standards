@@ -1,6 +1,6 @@
 {
   "name": "@theawesomenayak/mes",
-  "version": "1.1.0",
+  "version": "0.1.0",
   "description": "MES Doctor: scan mobile apps against the Mobile Engineering Standards (size baselines, dependency policy, asset validation, SBOM).",
   "type": "module",
   "bin": {
@@ -38,6 +38,6 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   }
 }

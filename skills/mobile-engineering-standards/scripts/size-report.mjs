@@ -224,10 +224,10 @@ if (existsSync(baselinePath)) {
   if (parsed && typeof parsed === 'object' && parsed.baselines && typeof parsed.baselines === 'object') {
     store = { schemaVersion: 2, baselines: parsed.baselines };
   } else if (parsed && Number.isFinite(parsed.bytes) && typeof parsed.file === 'string') {
-    // Legacy v1 single entry: migrate under the key its file extension implies.
+    // V1 single entry: migrate under the key its file extension implies.
     const lExt = parsed.file.slice(parsed.file.lastIndexOf('.')).toLowerCase();
     const lType = EXT_TYPE[lExt];
-    warnings.push('Legacy v1 baseline migrated in memory; it will be rewritten in v2 format on the next --baseline.');
+    warnings.push('v1 baseline migrated in memory; it will be rewritten in v2 format on the next --baseline.');
     if (lType) {
       store.baselines[`default|${TYPE_PLATFORM[lType]}|${lType}`] = {
         appId: 'default', platform: TYPE_PLATFORM[lType], artifactType: lType,

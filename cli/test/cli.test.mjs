@@ -8,7 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const bin = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'mes.js');
-const run = (args, cwd) => spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8', cwd });
+const run = (args, cwd, env) => spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8', cwd, env: env ? { ...process.env, ...env } : process.env });
 
 function fixture() {
   const dir = mkdtempSync(join(tmpdir(), 'mes-cli-'));
@@ -68,4 +68,18 @@ test('skill install copies SKILL.md and references, refuses overwrite without --
   assert.equal(again.status, 1);
   const forced = run(['skill', 'install', '--target', target, '--force']);
   assert.equal(forced.status, 0, forced.stderr);
+});
+
+test('skill install defaults to the global agents location (~/.agents/skills)', () => {
+  const home = mkdtempSync(join(tmpdir(), 'mes-cli-home-'));
+  // os.homedir() reads USERPROFILE on Windows and HOME elsewhere.
+  const env = { USERPROFILE: home, HOME: home };
+  const r = run(['skill', 'install'], undefined, env);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /\.agents[/\\]skills[/\\]mobile-engineering-standards/);
+  assert.equal(existsSync(join(home, '.agents', 'skills', 'mobile-engineering-standards', 'SKILL.md')), true);
+});
+
+test('skill install rejects unknown flags (no per-harness destinations)', () => {
+  assert.equal(run(['skill', 'install', '--bogus']).status, 2);
 });

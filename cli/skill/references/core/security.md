@@ -27,3 +27,15 @@ Applies to every platform and stack.
 - Protect sensitive data in backups where the platform backs up app data
   (Android backup rules, iOS backup exclusions for sensitive files).
 - Lockfiles committed; production dependency versions pinned.
+
+## Verification baseline
+
+Map the release security review to the OWASP MASVS controls (version
+2.1): STORAGE, CRYPTO, AUTH, NETWORK, PLATFORM, CODE, RESILIENCE, and
+PRIVACY. The rules above cover the everyday subset (storage, network,
+platform permissions, privacy inventory); MASVS adds the checks this
+list does not spell out, including cryptographic choices, auth token
+lifecycle, code quality gates, and resilience against tampering on
+untrusted devices. Use the OWASP MASTG (2.0) as the testing guide when
+a release review needs test cases behind a control. A control with no
+evidence at release time is an open finding, not an assumption.
